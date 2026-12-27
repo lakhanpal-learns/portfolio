@@ -1,0 +1,207 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../src/base.css">
+<style>
+  :root{--red:#E0262D;--red-light:#FF5A52;--red-hot:#FF9E95;--red-deep:#9E1018;--paper:#F5F3EF;--ink:#08080A;--muted:#918F8B}
+  html,body{width:1500px;height:1040px;overflow:hidden;background:#08080A}
+  .stage{position:relative;width:1500px;height:1040px;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:92px;
+    background:
+      radial-gradient(620px 480px at 24% 52%, rgba(224,38,45,.20), transparent 68%),
+      linear-gradient(112deg,#08080A 0 47.15%,#E0262D 47.15% 47.7%,#F5F3EF 47.7% 100%);}
+  .stage::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.04) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse at 50% 50%,#000 25%,transparent 78%)}
+  .label{position:absolute;left:70px;top:52px;z-index:3;display:flex;align-items:center;gap:14px;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:#9A9894}
+  .label i{display:block;width:44px;height:1px;background:linear-gradient(90deg,var(--red-light),transparent)}
+  .label b{color:#FF6B63;font-weight:500}
+  .ghost{position:absolute;bottom:22px;z-index:1;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:250px;line-height:1;letter-spacing:-.02em;pointer-events:none}
+  .ghost.l{left:44px;color:rgba(255,255,255,.04)}
+  .ghost.r{right:44px;color:rgba(8,8,10,.05)}
+  .phone{position:relative;z-index:2;width:412px;height:832px;flex:none;border-radius:58px;padding:11px;
+    background:linear-gradient(150deg,#2B2C31 0%,#131418 38%,#0C0D10 100%);
+    box-shadow:0 0 0 1px rgba(255,255,255,.08), inset 0 0 0 1.5px rgba(255,255,255,.05), 0 60px 110px -30px rgba(0,0,0,.9), 0 0 90px -30px rgba(224,38,45,.35);}
+  .phone.light{background:linear-gradient(150deg,#FFFFFF 0%,#DDDAD4 36%,#BFBBB3 100%);
+    box-shadow:0 0 0 1px rgba(8,8,10,.12), inset 0 0 0 1.5px rgba(255,255,255,.7), 0 55px 95px -34px rgba(8,8,10,.45);}
+  .phone::before,.phone::after{content:'';position:absolute;width:3px;border-radius:2px;background:linear-gradient(180deg,#2c2d33,#17181c)}
+  .phone::before{left:-3px;top:172px;height:34px;box-shadow:0 52px 0 #1e1f24}
+  .phone::after{right:-3px;top:206px;height:80px}
+  .phone.light::before,.phone.light::after{background:linear-gradient(180deg,#d8d5cf,#a9a59d)}
+  .screen{position:relative;width:390px;height:810px;border-radius:47px;overflow:hidden;background:#08080A}
+  .screen::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(340px 300px at 84% 78%, rgba(224,38,45,.2), transparent 70%);}
+  .screen.light{background:#F5F3EF}
+  .screen.light::before{background:radial-gradient(320px 280px at 86% 4%, rgba(224,38,45,.10), transparent 72%)}
+  .pill{position:absolute;left:50%;top:12px;transform:translateX(-50%);width:108px;height:30px;border-radius:999px;background:#050608;z-index:9}
+  .pill.lightp{background:#060607}
+  .status{position:relative;z-index:5;height:52px;display:flex;align-items:center;justify-content:space-between;padding:6px 30px 0 34px}
+  .status b{font-size:13.5px;font-weight:800;letter-spacing:.01em;color:#FFFFFF}
+  .status .ic{display:flex;align-items:center;gap:6px}
+  .status.dark b{color:#08080A}
+  .content{position:relative;z-index:4;padding:0 27px}
+  .top{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+  .sq-badge{width:44px;height:44px;display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-size:27px;font-weight:600;color:#FFFFFF;background:linear-gradient(140deg,#FF4B45,#B0141C);box-shadow:0 12px 28px -10px rgba(224,38,45,.8)}
+  .sq-badge.ink{background:#08080A;box-shadow:0 12px 24px -12px rgba(8,8,10,.6);border-left:4px solid var(--red);color:#FFFFFF}
+  .burger{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+  .burger span{display:block;height:2px;border-radius:2px}
+  .burger span:first-child{width:24px;background:#FFFFFF}
+  .burger span:last-child{width:15px;background:var(--red)}
+  .x{width:22px;height:22px;color:#08080A}
+  .eyebrow{font-size:9.5px;letter-spacing:.24em;gap:10px;margin-top:40px;color:#FF5A52}
+  .eyebrow::before{width:24px;background:linear-gradient(90deg,rgba(255,90,82,0),#FF5A52)}
+  .eyebrow.onpaper{color:#C81E27}
+  .eyebrow.onpaper::before{background:linear-gradient(90deg,rgba(200,30,39,0),#C81E27)}
+  h1{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:82px;line-height:.88;letter-spacing:-.02em;margin:14px 0 0 -4px;background:linear-gradient(180deg,#FFFFFF 15%,#CFCDC9 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:31px;line-height:1.1;margin-top:4px;background:linear-gradient(100deg,#FFB3AB 0%,#FF5A52 40%,#E0262D 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .screen p.lead{font-size:13.5px;line-height:1.72;color:#A09E9A;margin-top:16px;max-width:300px}
+  .m-btn{display:flex;align-items:center;justify-content:center;gap:9px;height:52px;font-size:13.5px;font-weight:800;letter-spacing:.03em;margin-top:22px;border-radius:0}
+  .m-red{background:linear-gradient(120deg,#FF4B45 0%,#E0262D 48%,#B0141C 100%);color:#FFFFFF;box-shadow:0 16px 36px -14px rgba(224,38,45,.75), inset 0 1px 0 rgba(255,255,255,.25)}
+  .m-ghost{border:1px solid rgba(255,255,255,.26);color:#FFFFFF;background:rgba(255,255,255,.03);margin-top:10px;font-weight:700}
+  .avail{display:flex;align-items:center;gap:9px;margin-top:18px;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#D0CECA;font-weight:700}
+  .pulse{width:6px;height:6px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px rgba(224,38,45,.2),0 0 10px rgba(224,38,45,.95)}
+  .p-art{position:absolute;right:-92px;bottom:-128px;width:430px;height:430px;z-index:2;opacity:.96;filter:drop-shadow(0 0 30px rgba(224,38,45,.3))}
+  .fade{position:absolute;left:0;right:0;bottom:0;z-index:3;background:linear-gradient(180deg,transparent,#08080A 88%)}
+  /* screen 2 — paper */
+  .eyebrow.s2{margin-top:34px}
+  h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:46px;line-height:.98;letter-spacing:-.012em;margin-top:12px;color:var(--ink)}
+  h2 em{font-style:italic;font-weight:500;background:linear-gradient(100deg,#E0262D 10%,#9E1018 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .m-chips{display:flex;gap:8px;margin-top:18px;overflow:hidden;white-space:nowrap;margin-right:-27px}
+  .m-chips span{height:32px;padding:0 14px;display:inline-flex;align-items:center;font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#55534F;border:1px solid rgba(8,8,10,.15);background:rgba(255,255,255,.6);flex:none}
+  .m-chips span.on{color:#FFFFFF;background:#08080A;border-color:#08080A;font-weight:800}
+  .m-chips span.on i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--red);margin-right:7px}
+  .m-cards{margin-top:16px;display:flex;flex-direction:column;gap:12px}
+  .m-card{position:relative;background:#FFFFFF;border:1px solid rgba(8,8,10,.11);padding:14px 14px 15px;box-shadow:0 22px 40px -32px rgba(8,8,10,.35)}
+  .m-card.featured{border-color:var(--red);box-shadow:0 24px 44px -30px rgba(224,38,45,.5)}
+  .m-card.featured::before{content:'';position:absolute;left:-1px;top:-1px;width:4px;height:44px;background:var(--red)}
+  .m-art{position:relative;height:88px;overflow:hidden;border:1px solid rgba(8,8,10,.08);background:radial-gradient(220px 120px at 65% 50%,rgba(224,38,45,.1),transparent 72%),linear-gradient(180deg,#FAF9F6,#F0EEE9)}
+  .m-art svg{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:244px;height:70px}
+  .m-art .idx{position:absolute;left:14px;top:12px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.18em;color:#C81E27}
+  .m-art .flag{position:absolute;right:12px;top:11px;font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:#FFFFFF;background:var(--red);padding:4px 9px;font-weight:600}
+  .m-card h3{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:26px;line-height:1.06;color:var(--ink);margin-top:12px}
+  .m-meta{display:flex;align-items:center;justify-content:space-between;margin-top:9px}
+  .m-meta .t{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.08em;color:#6A6864}
+  .m-meta .go{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.14em;color:#C81E27;text-transform:uppercase;font-weight:500}
+  .fade.paper{background:linear-gradient(180deg,rgba(245,243,239,0),#F5F3EF 88%)}
+</style></head>
+<body>
+<div class="stage">
+  <div class="grain" style="opacity:.04"></div>
+  <div class="ghost l">noir.</div>
+  <div class="ghost r">rouge.</div>
+  <div class="label"><i></i>Red Edition — <b>390 × 844</b> · Noir &amp; Rouge</div>
+
+  <!-- PHONE 1 : DARK HERO -->
+  <div class="phone">
+    <div class="screen">
+      <div class="pill"></div>
+      <div class="status">
+        <b>9:41</b>
+        <div class="ic">
+          <svg width="17" height="11" viewBox="0 0 17 11" fill="#F7F5F0"><rect x="0" y="7" width="3" height="4" rx=".8"/><rect x="4.5" y="5" width="3" height="6" rx=".8"/><rect x="9" y="2.5" width="3" height="8.5" rx=".8"/><rect x="13.5" y="0" width="3" height="11" rx=".8"/></svg>
+          <svg width="15" height="11" viewBox="0 0 15 11" fill="none" stroke="#F7F5F0" stroke-width="1.5" stroke-linecap="round"><path d="M1 3.6a9.5 9.5 0 0 1 13 0"/><path d="M3.5 6.3a6 6 0 0 1 8 0"/><circle cx="7.5" cy="9.2" r="1" fill="#F7F5F0" stroke="none"/></svg>
+          <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".7" y=".7" width="21" height="10.6" rx="3" stroke="#F7F5F0" stroke-opacity=".5" stroke-width="1"/><rect x="2.4" y="2.4" width="15" height="7.2" rx="1.6" fill="#FF4B45"/><path d="M23.2 4v4" stroke="#F7F5F0" stroke-opacity=".5" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+      <div class="content">
+        <div class="top">
+          <div class="sq-badge">L</div>
+          <div class="burger"><span></span><span></span></div>
+        </div>
+        <div class="eyebrow">Data Engineer &amp; Analyst</div>
+        <h1>Lakhanpal</h1>
+        <div class="sub">data, refined.</div>
+        <p class="lead">I build reliable data pipelines and dashboards that turn raw data into a quiet advantage.</p>
+        <div class="m-btn m-red">View Selected Work
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg>
+        </div>
+        <div class="m-btn m-ghost">Download Résumé
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>
+        </div>
+        <div class="avail"><span class="pulse"></span>Open to internships · 2027</div>
+      </div>
+      <div class="fade"></div>
+      <img class="p-art" src="ribbon-red.svg" alt="">
+    </div>
+  </div>
+
+  <!-- PHONE 2 : PAPER WORK -->
+  <div class="phone light">
+    <div class="screen light">
+      <div class="pill lightp"></div>
+      <div class="status dark">
+        <b>9:41</b>
+        <div class="ic">
+          <svg width="17" height="11" viewBox="0 0 17 11" fill="#08080A"><rect x="0" y="7" width="3" height="4" rx=".8"/><rect x="4.5" y="5" width="3" height="6" rx=".8"/><rect x="9" y="2.5" width="3" height="8.5" rx=".8"/><rect x="13.5" y="0" width="3" height="11" rx=".8"/></svg>
+          <svg width="15" height="11" viewBox="0 0 15 11" fill="none" stroke="#08080A" stroke-width="1.5" stroke-linecap="round"><path d="M1 3.6a9.5 9.5 0 0 1 13 0"/><path d="M3.5 6.3a6 6 0 0 1 8 0"/><circle cx="7.5" cy="9.2" r="1" fill="#08080A" stroke="none"/></svg>
+          <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".7" y=".7" width="21" height="10.6" rx="3" stroke="#08080A" stroke-opacity=".4" stroke-width="1"/><rect x="2.4" y="2.4" width="15" height="7.2" rx="1.6" fill="#E0262D"/><path d="M23.2 4v4" stroke="#08080A" stroke-opacity=".4" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+      <div class="content">
+        <div class="top">
+          <div class="sq-badge ink">L</div>
+          <svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </div>
+        <div class="eyebrow s2 onpaper">Selected Work — 03</div>
+        <h2>Projects, crafted<br>with <em>intent.</em></h2>
+        <div class="m-chips"><span class="on"><i></i>All</span><span>Data Engineering</span><span>Analytics &amp; BI</span><span>Quant &amp; ML</span></div>
+
+        <div class="m-cards">
+          <div class="m-card featured">
+            <div class="m-art"><span class="idx">01</span><span class="flag">★ Flagship</span>
+              <svg viewBox="0 0 300 86" fill="none">
+                <g stroke="#08080A" stroke-width="1.2" stroke-linecap="round" opacity=".45">
+                  <path d="M64 30 C 100 24, 126 34, 150 30"/><path d="M70 60 C 104 64, 128 56, 150 60"/>
+                  <path d="M176 30 C 214 24, 250 34, 284 28"/><path d="M178 60 C 216 64, 252 56, 286 62"/>
+                </g>
+                <path d="M162 6 L196 19 V48 C196 66 180 78 162 83 C144 78 128 66 128 48 V19 Z" fill="rgba(224,38,45,.09)" stroke="#08080A" stroke-width="1.6"/>
+                <path d="M145 46 H154 L160 34 L168 58 L174 42 L178 46 H185" stroke="#E0262D" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                <g fill="#E0262D"><circle cx="64" cy="30" r="2.2"/><circle cx="70" cy="60" r="2.2"/><circle cx="284" cy="28" r="2.2"/><circle cx="286" cy="62" r="2.2"/></g>
+              </svg>
+            </div>
+            <h3>Sentinel — Fraud &amp; AML Intelligence</h3>
+            <div class="m-meta"><span class="t">FastAPI · Kafka · PostgreSQL · ML</span><span class="go">Case study →</span></div>
+          </div>
+
+          <div class="m-card">
+            <div class="m-art"><span class="idx">02</span>
+              <svg viewBox="0 0 300 86" fill="none">
+                <g stroke="#08080A" stroke-width="1" stroke-linecap="round" stroke-dasharray="2 6" opacity=".55"><path d="M130 2 V20"/><path d="M160 0 V18"/><path d="M192 2 V20"/></g>
+                <g fill="#E0262D"><circle cx="130" cy="24" r="2"/><circle cx="192" cy="24" r="2"/></g>
+                <path d="M84 62 v7 a76 20 0 0 0 152 0 v-7" fill="rgba(8,8,10,.07)" stroke="#1E1E22" stroke-width="1.1"/>
+                <ellipse cx="160" cy="62" rx="76" ry="20" fill="rgba(8,8,10,.05)" stroke="#1E1E22" stroke-width="1.2"/>
+                <path d="M84 46 v7 a76 20 0 0 0 152 0 v-7" fill="rgba(8,8,10,.09)" stroke="#08080A" stroke-width="1.2"/>
+                <ellipse cx="160" cy="46" rx="76" ry="20" fill="rgba(8,8,10,.07)" stroke="#08080A" stroke-width="1.3"/>
+                <path d="M84 30 v7 a76 20 0 0 0 152 0 v-7" fill="rgba(224,38,45,.15)" stroke="#E0262D" stroke-width="1.3"/>
+                <ellipse cx="160" cy="30" rx="76" ry="20" fill="rgba(224,38,45,.16)" stroke="#E0262D" stroke-width="1.5"/>
+                <ellipse cx="160" cy="30" rx="44" ry="11" stroke="#B0141C" stroke-width=".9" opacity=".65"/>
+                <path d="M256 58 V16 m-7 8 l7 -9 l7 9" stroke="#E0262D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Uber Data Engineering Platform</h3>
+            <div class="m-meta"><span class="t">Azure · Databricks · PySpark</span><span class="go">Case study →</span></div>
+          </div>
+
+          <div class="m-card">
+            <div class="m-art"><span class="idx">03</span>
+              <svg viewBox="0 0 300 86" fill="none">
+                <defs>
+                  <linearGradient id="mr3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B0141C"/><stop offset="1" stop-color="#FF4B45"/></linearGradient>
+                  <linearGradient id="mb3" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#1A1A1E" stop-opacity=".35"/><stop offset="1" stop-color="#E0262D"/></linearGradient>
+                </defs>
+                <path d="M92 58 A40 40 0 0 1 172 58" stroke="rgba(8,8,10,.14)" stroke-width="5"/>
+                <path d="M92 58 A40 40 0 0 1 118 21.5" stroke="url(#mr3)" stroke-width="5"/>
+                <path d="M132 60 L150 40" stroke="#08080A" stroke-width="1.9" stroke-linecap="round"/>
+                <circle cx="132" cy="60" r="4.8" fill="#FFFFFF" stroke="#E0262D" stroke-width="2"/>
+                <g stroke="rgba(8,8,10,.1)" stroke-width="1"><path d="M192 26 H272"/><path d="M192 42 H272"/><path d="M192 58 H272"/></g>
+                <rect x="198" y="42" width="11" height="22" rx="1.5" fill="url(#mb3)" opacity=".5"/>
+                <rect x="218" y="30" width="11" height="34" rx="1.5" fill="url(#mb3)" opacity=".72"/>
+                <rect x="238" y="38" width="11" height="26" rx="1.5" fill="url(#mb3)" opacity=".6"/>
+                <rect x="258" y="20" width="11" height="44" rx="1.5" fill="url(#mb3)"/>
+              </svg>
+            </div>
+            <h3>Digital Payments Fraud Analytics</h3>
+            <div class="m-meta"><span class="t">Python · SQL · Power BI</span><span class="go">Case study →</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="fade paper" style="height:64px;z-index:6"></div>
+    </div>
+  </div>
+</div>
+</body></html>

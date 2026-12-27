@@ -1,0 +1,90 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+  html,body{width:1600px;height:1000px;overflow:hidden}
+  .stage{position:relative;width:1600px;height:1000px;overflow:hidden;
+    background:
+      radial-gradient(860px 720px at 78% 46%, rgba(212,175,106,.17), transparent 66%),
+      radial-gradient(600px 500px at 0% 100%, rgba(138,106,53,.10), transparent 60%),
+      linear-gradient(180deg,#0B0C10 0%,#0A0B0F 100%);}
+  .stage::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(244,241,234,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(244,241,234,.028) 1px,transparent 1px);background-size:80px 80px;-webkit-mask-image:radial-gradient(ellipse at 50% 38%,#000 25%,transparent 78%)}
+  nav{position:relative;z-index:5;height:92px;padding:0 80px;display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:14px}
+  .monogram{width:46px;height:46px;border-radius:50%;border:1px solid rgba(212,175,106,.55);display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-size:27px;font-weight:500;color:var(--gold-light);background:radial-gradient(circle at 30% 25%,rgba(212,175,106,.24),transparent 72%)}
+  .brand-name{font-family:'Cormorant Garamond',serif;font-size:24px;line-height:1;letter-spacing:.04em;color:var(--ivory)}
+  .brand-name small{display:block;font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.32em;color:var(--ash);text-transform:uppercase;margin-top:5px}
+  .links{display:flex;gap:42px;align-items:center}
+  .links a{font-size:12px;font-weight:600;letter-spacing:.17em;text-transform:uppercase;color:var(--ash);text-decoration:none;position:relative;padding:8px 0}
+  .links a.active{color:var(--ivory)}
+  .links a.active::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,var(--gold-light),var(--gold));box-shadow:0 0 10px rgba(212,175,106,.7)}
+  .nav-cta{height:44px;padding:0 22px;border-radius:999px;border:1px solid rgba(212,175,106,.45);color:var(--gold-light);font-size:11.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;display:inline-flex;align-items:center;gap:9px;background:rgba(212,175,106,.06)}
+  .hero{position:relative;z-index:4;display:grid;grid-template-columns:1.04fr .96fr;align-items:center;padding:0 80px;height:768px}
+  .hero-copy{padding-top:4px}
+  h1{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:162px;line-height:.88;letter-spacing:-.02em;margin:24px 0 8px -7px;background:linear-gradient(180deg,#FCF9F2 15%,#D9D2C3 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:43px;line-height:1.1;letter-spacing:-.005em}
+  .hero p{font-size:17px;line-height:1.78;color:var(--ash);max-width:535px;margin-top:26px}
+  .cta{display:flex;gap:16px;margin-top:38px;align-items:center}
+  .avail{display:flex;align-items:center;gap:12px;margin-top:30px;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:#C4BEB1;font-weight:600}
+  .pulse{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(212,175,106,.15),0 0 14px rgba(212,175,106,.85)}
+  .hero-art{position:relative;height:100%;display:flex;align-items:center;justify-content:center}
+  .hero-art>img{width:668px;height:668px;transform:translate(22px,-8px);filter:drop-shadow(0 0 55px rgba(212,175,106,.2))}
+  .fig{position:absolute;top:78px;right:6px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.26em;color:var(--ash);text-transform:uppercase;display:flex;align-items:center;gap:12px}
+  .fig::after{content:'';width:44px;height:1px;background:linear-gradient(90deg,var(--ash),transparent)}
+  .chip{position:absolute;left:18px;bottom:70px;display:flex;align-items:center;gap:12px;height:46px;padding:0 20px;border-radius:999px;background:rgba(14,15,20,.72);border:1px solid rgba(212,175,106,.28);backdrop-filter:blur(10px);box-shadow:0 20px 50px -18px rgba(0,0,0,.8);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;color:#E4DED1;text-transform:uppercase}
+  .chip i{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+  .chip b{color:var(--bronze);font-weight:400;margin:0 4px}
+  .stats{position:absolute;left:80px;right:80px;bottom:0;height:140px;border-top:1px solid var(--line);display:flex;align-items:center;z-index:5}
+  .stat{display:flex;flex-direction:column;gap:7px;padding-right:56px;margin-right:56px;border-right:1px solid var(--line-soft)}
+  .stat b{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:36px;letter-spacing:-.02em;line-height:1}
+  .stat span{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ash);font-weight:700}
+  .scroll{margin-left:auto;display:flex;align-items:center;gap:14px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.28em;color:var(--ash)}
+  .scroll i{display:block;width:64px;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+</style></head>
+<body>
+  <div class="stage">
+    <div class="grain"></div>
+    <nav>
+      <div class="brand">
+        <div class="monogram">L</div>
+        <div class="brand-name">Lakhanpal<small>Portfolio — 2026</small></div>
+      </div>
+      <div class="links">
+        <a href="#" class="active">Work</a><a href="#">About</a><a href="#">Expertise</a><a href="#">Journey</a><a href="#">Contact</a>
+      </div>
+      <div class="nav-cta">Résumé
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">Data Engineer &amp; Analyst</div>
+        <h1>Lakhanpal</h1>
+        <div class="sub gold-text">turning raw data into quiet advantage.</div>
+        <p>B.Tech CSE student crafting reliable data pipelines, analytics-ready datasets and decision-grade dashboards with Python, SQL and modern cloud tooling.</p>
+        <div class="cta">
+          <a class="btn btn-gold">View Selected Work
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost">Download Résumé
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>
+          </a>
+        </div>
+        <div class="avail"><span class="pulse"></span>Open to Data Engineering &amp; Analytics internships</div>
+      </div>
+
+      <div class="hero-art">
+        <div class="fig">Fig. 01 — Data, refined</div>
+        <img src="ribbon.svg" alt="">
+        <div class="chip"><i></i>Ingest<b>→</b>Transform<b>→</b>Serve</div>
+      </div>
+    </section>
+
+    <footer class="stats">
+      <div class="stat"><b class="gold-text">20+</b><span>Projects on GitHub</span></div>
+      <div class="stat"><b class="gold-text">04</b><span>Domains · DE · BI · ML · Web</span></div>
+      <div class="stat" style="border-right:none"><b class="gold-text">2027</b><span>Expected Graduation</span></div>
+      <div class="scroll">Scroll to explore<i></i></div>
+    </footer>
+  </div>
+</body></html>

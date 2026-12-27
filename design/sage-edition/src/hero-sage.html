@@ -1,0 +1,100 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../src/base.css">
+<style>
+  :root{--sand:#EFE8DB;--cream:#F8F4EC;--olive:#36412F;--olive-2:#4A5642;--sage:#8C9A7B;--sage-deep:#5C7050;--sage-dark:#3F4E37;--clay:#B08968;--clay-deep:#8A6243;--muted:#5F6757;--muted-2:#6A7163;--line:rgba(54,65,47,.16);--line-soft:rgba(54,65,47,.09)}
+  html,body{width:1600px;height:1000px;overflow:hidden;background:var(--sand)}
+  .stage{position:relative;width:1600px;height:1000px;overflow:hidden;
+    background:
+      radial-gradient(900px 760px at 76% 44%, #F8F3E9 0%, rgba(248,243,233,0) 64%),
+      radial-gradient(700px 560px at 0% 100%, #E3D9C7 0%, rgba(227,217,199,0) 62%),
+      linear-gradient(135deg,#F2ECDF 0%,#EBE3D3 100%);}
+  .shadows{position:absolute;left:-70px;top:-50px;width:860px;height:620px;opacity:.75;pointer-events:none}
+  .blob{position:absolute;right:-180px;bottom:-260px;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle at 40% 35%, rgba(140,154,123,.38), rgba(140,154,123,0) 70%);pointer-events:none}
+  nav{position:relative;z-index:5;height:92px;padding:0 80px;display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:14px}
+  .mark{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-size:27px;font-weight:500;color:#F8F4EC;background:linear-gradient(140deg,#6E8162 0%,#4E6044 100%);box-shadow:0 10px 22px -10px rgba(63,78,55,.6)}
+  .brand-name{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:25px;line-height:1;letter-spacing:.03em;color:var(--olive)}
+  .brand-name small{display:block;font-family:'Manrope',sans-serif;font-size:8.5px;letter-spacing:.3em;color:var(--muted-2);text-transform:uppercase;margin-top:6px;font-weight:700}
+  .links{display:flex;gap:42px;align-items:center}
+  .links a{font-size:12px;font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:var(--muted-2);text-decoration:none;position:relative;padding:8px 0}
+  .links a.active{color:var(--olive)}
+  .links a.active::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--clay)}
+  .nav-cta{height:44px;padding:0 22px;border-radius:999px;border:1px solid rgba(54,65,47,.34);color:var(--olive);font-size:11.5px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.42)}
+  .hero{position:relative;z-index:4;display:grid;grid-template-columns:1.04fr .96fr;align-items:center;padding:0 80px;height:768px}
+  .hero-copy{padding-top:2px}
+  .eyebrow{font-family:'Manrope',sans-serif;font-size:12px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:var(--sage-deep);display:flex;align-items:center;gap:14px}
+  .eyebrow::before{content:'';width:38px;height:1.5px;background:var(--sage-deep)}
+  h1{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:166px;line-height:.88;letter-spacing:-.02em;margin:24px 0 6px -7px;color:#36412F;background:linear-gradient(180deg,#3A4633 10%,#4F5F44 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:44px;line-height:1.1;letter-spacing:-.005em;background:linear-gradient(100deg,#B08968 0%,#9A6F4E 45%,#7E5A3D 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{font-size:17px;line-height:1.78;color:var(--muted);max-width:535px;margin-top:26px}
+  .cta{display:flex;gap:16px;margin-top:38px;align-items:center}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 30px;border-radius:999px;font-family:'Manrope',sans-serif;font-size:14.5px;font-weight:800;letter-spacing:.01em;text-decoration:none;white-space:nowrap}
+  .btn-olive{background:linear-gradient(120deg,#4C5D43 0%,#3F4E37 55%,#33402D 100%);color:#F8F4EC;box-shadow:0 18px 38px -16px rgba(63,78,55,.65), inset 0 1px 0 rgba(255,255,255,.14)}
+  .btn-ghost{border:1px solid rgba(54,65,47,.32);color:var(--olive);background:rgba(255,255,255,.44);font-weight:700}
+  .avail{display:flex;align-items:center;gap:12px;margin-top:30px;font-size:11.5px;letter-spacing:.17em;text-transform:uppercase;color:#58624F;font-weight:800}
+  .pulse{width:8px;height:8px;border-radius:50%;background:var(--clay);box-shadow:0 0 0 4px rgba(176,137,104,.24)}
+  .hero-art{position:relative;height:100%;display:flex;align-items:center;justify-content:center}
+  .hero-art>img{width:700px;height:700px;transform:translate(16px,-2px)}
+  .fig{position:absolute;top:76px;right:4px;font-family:'Manrope',sans-serif;font-size:10px;font-weight:800;letter-spacing:.26em;color:var(--muted-2);text-transform:uppercase;display:flex;align-items:center;gap:12px}
+  .fig::after{content:'';width:44px;height:1.5px;background:linear-gradient(90deg,var(--sage-deep),rgba(92,112,80,0))}
+  .chip{position:absolute;left:6px;bottom:66px;display:flex;align-items:center;gap:11px;height:46px;padding:0 22px;border-radius:999px;background:rgba(250,247,241,.86);border:1px solid rgba(54,65,47,.15);box-shadow:0 22px 44px -22px rgba(54,65,47,.45);font-family:'Manrope',sans-serif;font-size:10.5px;font-weight:800;letter-spacing:.18em;color:var(--olive);text-transform:uppercase}
+  .chip i{width:7px;height:7px;border-radius:50%;background:var(--sage-deep);box-shadow:0 0 0 3px rgba(92,112,80,.18)}
+  .chip b{color:var(--clay);font-weight:700;margin:0 2px}
+  .stats{position:absolute;left:80px;right:80px;bottom:0;height:140px;border-top:1px solid var(--line);display:flex;align-items:center;z-index:5}
+  .stat{display:flex;flex-direction:column;gap:6px;padding-right:58px;margin-right:58px;border-right:1px solid var(--line-soft)}
+  .stat b{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:50px;line-height:.9;letter-spacing:-.01em;color:var(--olive)}
+  .stat b em{font-style:italic;color:var(--clay)}
+  .stat span{font-family:'Manrope',sans-serif;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted-2);font-weight:800}
+  .scroll{margin-left:auto;display:flex;align-items:center;gap:14px;font-family:'Manrope',sans-serif;font-size:10px;font-weight:800;letter-spacing:.26em;color:var(--muted-2)}
+  .scroll i{display:block;width:64px;height:1.5px;background:linear-gradient(90deg,var(--sage-deep),rgba(92,112,80,0))}
+</style></head>
+<body>
+  <div class="stage">
+    <img class="shadows" src="leaf-shadows.svg" alt="">
+    <div class="blob"></div>
+    <div class="grain" style="opacity:.06"></div>
+    <nav>
+      <div class="brand">
+        <div class="mark">L</div>
+        <div class="brand-name">Lakhanpal<small>Portfolio — 2026</small></div>
+      </div>
+      <div class="links">
+        <a href="#" class="active">Work</a><a href="#">About</a><a href="#">Expertise</a><a href="#">Journey</a><a href="#">Contact</a>
+      </div>
+      <div class="nav-cta">Résumé
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">Data Engineer &amp; Analyst</div>
+        <h1>Lakhanpal</h1>
+        <div class="sub">turning raw data into quiet advantage.</div>
+        <p>B.Tech CSE student crafting reliable data pipelines, analytics-ready datasets and decision-grade dashboards with Python, SQL and modern cloud tooling.</p>
+        <div class="cta">
+          <a class="btn btn-olive">View Selected Work
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost">Download Résumé
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>
+          </a>
+        </div>
+        <div class="avail"><span class="pulse"></span>Open to Data Engineering &amp; Analytics internships</div>
+      </div>
+
+      <div class="hero-art">
+        <div class="fig">Fig. 01 — Data, in balance</div>
+        <img src="hero-art.svg" alt="">
+        <div class="chip"><i></i>Ingest<b>→</b>Transform<b>→</b>Serve</div>
+      </div>
+    </section>
+
+    <footer class="stats">
+      <div class="stat"><b>20<em>+</em></b><span>Projects on GitHub</span></div>
+      <div class="stat"><b>04</b><span>Domains · DE · BI · ML · Web</span></div>
+      <div class="stat" style="border-right:none"><b>2027</b><span>Expected Graduation</span></div>
+      <div class="scroll">Scroll to explore<i></i></div>
+    </footer>
+  </div>
+</body></html>

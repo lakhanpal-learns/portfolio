@@ -1,0 +1,244 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+  html,body{width:1600px;height:1360px;overflow:hidden}
+  .stage{position:relative;width:1600px;height:1360px;overflow:hidden;padding:84px 80px 0;
+    background:
+      radial-gradient(900px 520px at 88% 0%, rgba(212,175,106,.10), transparent 65%),
+      radial-gradient(700px 500px at 0% 100%, rgba(138,106,53,.08), transparent 60%),
+      #0B0C10;}
+  .stage::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(244,241,234,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(244,241,234,.025) 1px,transparent 1px);background-size:80px 80px;-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 75%)}
+  .inner{position:relative;z-index:2}
+  .head{display:flex;align-items:flex-end;justify-content:space-between;gap:60px}
+  h2{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:94px;line-height:.94;letter-spacing:-.015em;color:var(--ivory);margin-top:18px}
+  h2 em{font-style:italic;font-weight:400}
+  .head-right{width:340px;padding-bottom:10px}
+  .head-right p{font-size:14.5px;line-height:1.75;color:var(--ash)}
+  .head-right .count{display:flex;align-items:baseline;gap:10px;margin-top:18px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
+  .head-right .count b{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:26px;letter-spacing:0;color:var(--gold-light);line-height:1}
+  .bar{display:flex;align-items:center;justify-content:space-between;margin-top:40px}
+  .chips{display:flex;gap:10px}
+  .chips span{height:40px;padding:0 20px;border-radius:999px;display:inline-flex;align-items:center;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ash);border:1px solid rgba(244,241,234,.1);background:rgba(244,241,234,.02)}
+  .chips span.on{color:#16120A;background:linear-gradient(120deg,#EAD3A2,#D4AF6A);border-color:transparent;font-weight:800;box-shadow:0 10px 30px -12px rgba(212,175,106,.6)}
+  .all{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-light);display:flex;align-items:center;gap:10px;text-decoration:none}
+  .all i{width:30px;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:34px}
+  .card{position:relative;height:420px;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;background:linear-gradient(180deg,#13151C 0%,#0E1015 100%);border:1px solid rgba(212,175,106,.15);box-shadow:0 30px 60px -40px rgba(0,0,0,.9)}
+  .card.featured{border-color:rgba(212,175,106,.42);box-shadow:0 0 0 1px rgba(212,175,106,.08), 0 34px 80px -44px rgba(212,175,106,.45)}
+  .cover{position:relative;height:200px;flex:none;overflow:hidden;border-bottom:1px solid rgba(244,241,234,.055);
+    background:radial-gradient(340px 190px at 74% 52%, rgba(212,175,106,.15), transparent 72%), linear-gradient(180deg,#0E1016,#0C0E13)}
+  .num{position:absolute;left:24px;bottom:-34px;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:186px;line-height:1;letter-spacing:-.03em;color:rgba(212,175,106,.045);-webkit-text-stroke:1px rgba(212,175,106,.3)}
+  .cat{position:absolute;left:28px;top:24px;display:flex;align-items:center;gap:9px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--ash)}
+  .cat i{width:6px;height:6px;background:var(--gold);transform:rotate(45deg);display:block}
+  .card.featured .cat{color:var(--gold-light)}
+  .flag{position:absolute;right:24px;top:20px;height:26px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;gap:7px;font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:#16120A;background:linear-gradient(120deg,#EAD3A2,#D4AF6A);font-weight:500}
+  .art{position:absolute;right:22px;top:50%;transform:translateY(-50%);width:318px;height:172px;filter:drop-shadow(0 0 10px rgba(212,175,106,.28))}
+  .body{padding:20px 28px 24px;display:flex;flex-direction:column;flex:1}
+  .trow{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  h3{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:35px;line-height:1.05;letter-spacing:-.005em;color:var(--ivory)}
+  .go{width:40px;height:40px;flex:none;border-radius:50%;border:1px solid rgba(212,175,106,.35);display:grid;place-items:center;color:var(--gold-light);background:rgba(212,175,106,.05)}
+  .card p{font-size:14.5px;line-height:1.62;color:var(--ash);margin-top:9px;max-width:630px}
+  .foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .tags{display:flex;gap:7px;flex-wrap:wrap}
+  .more{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+  .footline{position:relative;z-index:2;margin-top:34px;display:flex;align-items:center;justify-content:space-between;color:var(--ash);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+  .footline .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent);margin:0 24px}
+</style></head>
+<body>
+<div class="stage">
+  <div class="grain"></div>
+  <div class="inner">
+    <div class="head">
+      <div>
+        <div class="eyebrow">Selected Work — 03</div>
+        <h2>Projects, crafted<br>with <em class="gold-text">intent.</em></h2>
+      </div>
+      <div class="head-right">
+        <p>A selection of pipelines, dashboards and intelligent systems — each built to answer a real business question.</p>
+        <div class="count"><b>06</b> featured · 20+ repositories</div>
+      </div>
+    </div>
+
+    <div class="bar">
+      <div class="chips"><span class="on">All</span><span>Data Engineering</span><span>Analytics &amp; BI</span><span>Quant &amp; ML</span><span>Builds</span></div>
+      <a class="all">All repositories on GitHub <i></i></a>
+    </div>
+
+    <div class="grid">
+      <!-- 01 Sentinel -->
+      <div class="card featured">
+        <div class="cover">
+          <div class="num">01</div>
+          <div class="cat"><i></i>Data Engineering · ML</div>
+          <div class="flag">★ Flagship</div>
+          <svg class="art" viewBox="0 0 340 180" fill="none">
+            <defs><linearGradient id="a1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8A6A35"/><stop offset=".5" stop-color="#EAD3A2"/><stop offset="1" stop-color="#B8914F"/></linearGradient></defs>
+            <g stroke="url(#a1)" stroke-width="1.2" stroke-linecap="round">
+              <path d="M8 46 C 58 38, 96 54, 146 46" opacity=".5"/><path d="M18 64 C 56 58, 88 68, 122 64" opacity=".32"/>
+              <path d="M8 120 C 56 128, 96 112, 140 120" opacity=".5"/><path d="M24 138 C 62 144, 90 134, 122 138" opacity=".3"/>
+              <path d="M214 54 C 252 50, 288 60, 334 52" opacity=".45"/><path d="M216 122 C 254 116, 292 128, 336 118" opacity=".45"/>
+              <path d="M228 140 C 262 142, 290 136, 324 138" opacity=".28"/>
+            </g>
+            <g fill="#EAD3A2"><circle cx="8" cy="46" r="2.4"/><circle cx="18" cy="64" r="1.6"/><circle cx="8" cy="120" r="2.4"/><circle cx="334" cy="52" r="2.4"/><circle cx="336" cy="118" r="2.4"/><circle cx="216" cy="122" r="2"/><circle cx="146" cy="46" r="2"/><circle cx="140" cy="120" r="2"/></g>
+            <path d="M170 36 L218 53 V96 C218 127 197 147 170 157 C143 147 122 127 122 96 V53 Z" fill="rgba(212,175,106,.08)" stroke="url(#a1)" stroke-width="1.8"/>
+            <path d="M170 47 L207 60.5 V96 C207 119 191 135 170 144 C149 135 133 119 133 96 V60.5 Z" stroke="#D4AF6A" stroke-width=".8" opacity=".4"/>
+            <path d="M143 100 H155 L164 81 L175 118 L184 93 L190 100 H199" stroke="#F7E7BE" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="170" cy="157" r="3" fill="#D4AF6A"/>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="trow"><h3>Sentinel — Fraud &amp; AML Intelligence</h3><div class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></div></div>
+          <p>Real-time banking intelligence platform with Kafka event streaming, Random Forest fraud scoring, an AML rule engine and a Bronze–Silver–Gold data lake.</p>
+          <div class="foot">
+            <div class="tags"><span class="tag">FastAPI</span><span class="tag">Kafka</span><span class="tag">PostgreSQL</span><span class="tag">scikit-learn</span><span class="tag">Next.js</span></div>
+            <span class="more">Case study →</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 02 Uber -->
+      <div class="card">
+        <div class="cover">
+          <div class="num">02</div>
+          <div class="cat"><i></i>Cloud Data Engineering</div>
+          <svg class="art" viewBox="0 0 340 180" fill="none">
+            <defs><linearGradient id="a2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8A6A35"/><stop offset=".5" stop-color="#EAD3A2"/><stop offset="1" stop-color="#B8914F"/></linearGradient></defs>
+            <g stroke="#D4AF6A" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="2 6" opacity=".7">
+              <path d="M118 8 V48"/><path d="M142 2 V44"/><path d="M166 10 V46"/><path d="M196 6 V46"/><path d="M222 12 V48"/>
+            </g>
+            <g fill="#F7E7BE"><circle cx="118" cy="54" r="2.2"/><circle cx="166" cy="52" r="2.2"/><circle cx="222" cy="54" r="2.2"/></g>
+            <!-- bottom layer -->
+            <path d="M64 126 v12 a96 30 0 0 0 192 0 v-12" fill="rgba(138,106,53,.2)" stroke="#8A6A35" stroke-width="1.2"/>
+            <ellipse cx="160" cy="126" rx="96" ry="30" fill="rgba(138,106,53,.16)" stroke="#8A6A35" stroke-width="1.3"/>
+            <!-- middle layer -->
+            <path d="M64 96 v12 a96 30 0 0 0 192 0 v-12" fill="rgba(212,175,106,.13)" stroke="#D4AF6A" stroke-width="1.3"/>
+            <ellipse cx="160" cy="96" rx="96" ry="30" fill="rgba(212,175,106,.11)" stroke="#D4AF6A" stroke-width="1.4"/>
+            <!-- top layer -->
+            <path d="M64 66 v12 a96 30 0 0 0 192 0 v-12" fill="rgba(234,211,162,.16)" stroke="#EAD3A2" stroke-width="1.4"/>
+            <ellipse cx="160" cy="66" rx="96" ry="30" fill="rgba(234,211,162,.16)" stroke="#EAD3A2" stroke-width="1.6"/>
+            <ellipse cx="160" cy="66" rx="64" ry="18" stroke="#F7E7BE" stroke-width=".9" opacity=".45"/>
+            <ellipse cx="160" cy="66" rx="30" ry="8" fill="rgba(247,231,190,.14)" stroke="#F7E7BE" stroke-width=".8" opacity=".8"/>
+            <!-- side flow arrow -->
+            <g stroke="url(#a2)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M292 122 V40"/><path d="M283 50 L292 39 L301 50"/>
+            </g>
+            <g fill="#EAD3A2" opacity=".8"><circle cx="292" cy="92" r="2"/><circle cx="292" cy="74" r="2"/></g>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="trow"><h3>Uber Data Engineering Platform</h3><div class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></div></div>
+          <p>Cloud-native ride analytics pipeline on Azure — batch and streaming ingestion organised into a Medallion Architecture with Delta Lake.</p>
+          <div class="foot">
+            <div class="tags"><span class="tag">Azure Data Factory</span><span class="tag">Databricks</span><span class="tag">PySpark</span><span class="tag">Delta Lake</span></div>
+            <span class="more">Case study →</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 03 Fintech -->
+      <div class="card">
+        <div class="cover">
+          <div class="num">03</div>
+          <div class="cat"><i></i>Analytics &amp; Business Intelligence</div>
+          <svg class="art" viewBox="0 0 340 180" fill="none">
+            <defs>
+              <linearGradient id="a3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8A6A35"/><stop offset=".5" stop-color="#EAD3A2"/><stop offset="1" stop-color="#B8914F"/></linearGradient>
+              <linearGradient id="b3" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#8A6A35" stop-opacity=".25"/><stop offset="1" stop-color="#EAD3A2"/></linearGradient>
+            </defs>
+            <rect x="14" y="24" width="160" height="132" rx="12" stroke="rgba(212,175,106,.28)" stroke-width="1" fill="rgba(244,241,234,.015)"/>
+            <rect x="184" y="24" width="146" height="132" rx="12" stroke="rgba(212,175,106,.28)" stroke-width="1" fill="rgba(244,241,234,.015)"/>
+            <!-- gauge -->
+            <path d="M48 112 A58 58 0 0 1 164 112" stroke="rgba(244,241,234,.12)" stroke-width="6" stroke-linecap="round"/>
+            <path d="M48 112 A58 58 0 0 1 85.5 59.8" stroke="url(#a3)" stroke-width="6" stroke-linecap="round"/>
+            <g stroke="#D4AF6A" stroke-width="1" opacity=".55">
+              <path d="M48 104 v-7"/><path d="M71 70 l-5 -5"/><path d="M106 54 v-8"/><path d="M141 70 l5 -5"/><path d="M164 104 v-7"/>
+            </g>
+            <path d="M106 114 L133 82" stroke="#F7E7BE" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="106" cy="114" r="6" fill="#0E1016" stroke="#EAD3A2" stroke-width="2"/>
+            <circle cx="106" cy="114" r="2" fill="#F7E7BE"/>
+            <rect x="76" y="132" width="60" height="5" rx="2.5" fill="rgba(234,211,162,.35)"/>
+            <rect x="88" y="142" width="36" height="4" rx="2" fill="rgba(156,151,140,.3)"/>
+            <!-- bars -->
+            <g stroke="rgba(244,241,234,.08)" stroke-width="1"><path d="M204 62 H312"/><path d="M204 86 H312"/><path d="M204 110 H312"/></g>
+            <rect x="210" y="100" width="16" height="40" rx="4" fill="url(#b3)" opacity=".6"/>
+            <rect x="238" y="76" width="16" height="64" rx="4" fill="url(#b3)" opacity=".8"/>
+            <rect x="266" y="90" width="16" height="50" rx="4" fill="url(#b3)" opacity=".7"/>
+            <rect x="294" y="56" width="16" height="84" rx="4" fill="url(#b3)"/>
+            <path d="M218 84 L246 62 L274 74 L302 42" stroke="#F7E7BE" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="302" cy="42" r="3.4" fill="#F7E7BE"/>
+            <path d="M204 142 H320" stroke="rgba(212,175,106,.4)" stroke-width="1"/>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="trow"><h3>Digital Payments Fraud Analytics</h3><div class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></div></div>
+          <p>End-to-end FinTech analytics system turning synthetic payment transactions into fraud, failure and merchant-performance dashboards.</p>
+          <div class="foot">
+            <div class="tags"><span class="tag">Python</span><span class="tag">PostgreSQL</span><span class="tag">SQL</span><span class="tag">Power BI</span><span class="tag">DAX</span></div>
+            <span class="more">Case study →</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 04 Banking CDC -->
+      <div class="card">
+        <div class="cover">
+          <div class="num">04</div>
+          <div class="cat"><i></i>Streaming · CDC</div>
+          <svg class="art" viewBox="0 0 340 180" fill="none">
+            <defs><linearGradient id="a4" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A6A35"/><stop offset=".5" stop-color="#EAD3A2"/><stop offset="1" stop-color="#B8914F"/></linearGradient></defs>
+            <!-- connecting flow -->
+            <g stroke="#D4AF6A" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="1 7" opacity=".8">
+              <path d="M68 96 H98"/><path d="M148 96 H170"/><path d="M234 96 H250"/>
+            </g>
+            <g stroke="#EAD3A2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M90 96 h8 m-4 -4 l4 4 l-4 4"/><path d="M162 96 h8 m-4 -4 l4 4 l-4 4"/><path d="M244 96 h8 m-4 -4 l4 4 l-4 4"/>
+            </g>
+            <!-- Postgres cylinder -->
+            <g stroke="url(#a4)" stroke-width="1.6">
+              <ellipse cx="44" cy="76" rx="24" ry="9" fill="rgba(212,175,106,.1)"/>
+              <path d="M20 76 V118 A24 9 0 0 0 68 118 V76" fill="rgba(212,175,106,.05)"/>
+              <path d="M20 97 A24 9 0 0 0 68 97" opacity=".55" stroke-width="1.1"/>
+            </g>
+            <!-- Debezium hexagon -->
+            <g stroke="url(#a4)" stroke-width="1.6" stroke-linejoin="round">
+              <path d="M122 68 L147 82 V110 L122 124 L97 110 V82 Z" fill="rgba(212,175,106,.08)"/>
+              <path d="M122 82 L134 89 V103 L122 110 L110 103 V89 Z" fill="rgba(234,211,162,.14)" stroke-width="1.1"/>
+            </g>
+            <circle cx="122" cy="96" r="3" fill="#F7E7BE"/>
+            <!-- Kafka cluster -->
+            <g stroke="url(#a4)" stroke-width="1.5">
+              <path d="M198 82 L210 96 M198 110 L210 96"/>
+              <circle cx="195" cy="78" r="11" fill="#0E1016"/>
+              <circle cx="195" cy="114" r="11" fill="#0E1016"/>
+              <circle cx="216" cy="96" r="11" fill="rgba(212,175,106,.14)"/>
+            </g>
+            <g fill="#EAD3A2"><circle cx="195" cy="78" r="2.4"/><circle cx="195" cy="114" r="2.4"/><circle cx="216" cy="96" r="2.4"/></g>
+            <!-- MinIO cube -->
+            <g stroke="url(#a4)" stroke-width="1.6" stroke-linejoin="round">
+              <path d="M286 62 L314 77 L286 92 L258 77 Z" fill="rgba(234,211,162,.15)"/>
+              <path d="M258 77 V105 L286 120 V92 Z" fill="rgba(212,175,106,.08)"/>
+              <path d="M314 77 V105 L286 120 V92 Z" fill="rgba(138,106,53,.12)"/>
+              <path d="M272 69.5 L300 84.5 M286 92 V106" opacity=".5" stroke-width="1"/>
+            </g>
+            <!-- baseline ticks -->
+            <g stroke="rgba(212,175,106,.35)" stroke-width="1">
+              <path d="M20 158 H320"/><path d="M44 154 v8"/><path d="M122 154 v8"/><path d="M205 154 v8"/><path d="M286 154 v8"/>
+            </g>
+            <g fill="#D4AF6A"><circle cx="44" cy="158" r="2.4"/><circle cx="122" cy="158" r="2.4"/><circle cx="205" cy="158" r="2.4"/><circle cx="286" cy="158" r="2.4"/></g>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="trow"><h3>End-to-End Banking Data Pipeline</h3><div class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></div></div>
+          <p>Change Data Capture pipeline streaming PostgreSQL changes through Debezium and Kafka into MinIO object storage — fully containerized.</p>
+          <div class="foot">
+            <div class="tags"><span class="tag">Debezium</span><span class="tag">Kafka</span><span class="tag">MinIO</span><span class="tag">Docker Compose</span></div>
+            <span class="more">Case study →</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footline"><span>More in the vault — Stock Market Pipeline · Supply Chain Intelligence · Credit Risk · JPMorgan Quant</span><span class="rule"></span><span style="color:var(--gold-light)">05 — 12 →</span></div>
+  </div>
+</div>
+</body></html>

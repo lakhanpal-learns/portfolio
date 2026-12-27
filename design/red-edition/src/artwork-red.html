@@ -1,0 +1,25 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../src/base.css">
+<style>
+  html,body{width:1600px;height:1200px;overflow:hidden;background:#08080A}
+  .stage{position:relative;width:1600px;height:1200px;overflow:hidden;
+    background:
+      radial-gradient(900px 700px at 68% 46%, rgba(224,38,45,.14), transparent 62%),
+      radial-gradient(700px 600px at 12% 88%, rgba(158,16,24,.14), transparent 60%),
+      #08080A;}
+  .art{position:absolute;right:40px;top:90px;width:1340px;height:1340px;filter:drop-shadow(0 0 64px rgba(224,38,45,.22))}
+  .vignette{position:absolute;inset:0;background:radial-gradient(ellipse at center, transparent 45%, rgba(3,3,4,.75) 100%)}
+  .hair{position:absolute;left:88px;top:96px;width:1px;height:100px;background:linear-gradient(180deg,transparent,#FF4B45)}
+  .hair.b{left:auto;right:88px;top:auto;bottom:96px;background:linear-gradient(0deg,transparent,#FF4B45)}
+  .bar{position:absolute;left:88px;bottom:96px;width:120px;height:5px;background:#E0262D}
+  .bar.w{position:absolute;left:216px;bottom:96px;width:28px;height:5px;background:#F7F5F0}
+</style></head>
+<body>
+  <div class="stage">
+    <img class="art" src="ribbon-red.svg" alt="">
+    <div class="vignette"></div>
+    <div class="hair"></div><div class="hair b"></div>
+    <div class="bar"></div><div class="bar w"></div>
+    <div class="grain"></div>
+  </div>
+</body></html>

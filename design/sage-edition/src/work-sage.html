@@ -1,0 +1,246 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../src/base.css">
+<style>
+  :root{--sand:#EFE8DB;--cream:#F8F4EC;--card:#FBF8F2;--olive:#36412F;--olive-2:#4A5642;--sage:#8C9A7B;--sage-deep:#5C7050;--sage-dark:#3F4E37;--clay:#B08968;--clay-deep:#8A6243;--muted:#5F6757;--muted-2:#6A7163;--line:rgba(54,65,47,.16)}
+  html,body{width:1600px;height:1360px;overflow:hidden;background:var(--sand)}
+  .stage{position:relative;width:1600px;height:1360px;overflow:hidden;padding:84px 80px 0;
+    background:
+      radial-gradient(900px 560px at 88% 0%, rgba(140,154,123,.24), transparent 65%),
+      radial-gradient(760px 520px at 0% 100%, rgba(176,137,104,.13), transparent 62%),
+      linear-gradient(150deg,#F2ECDF 0%,#ECE4D5 100%);}
+  .shadows{position:absolute;left:-90px;top:-70px;width:760px;height:550px;opacity:.5;pointer-events:none}
+  .blob{position:absolute;right:-220px;bottom:-240px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle at 40% 35%, rgba(140,154,123,.26), rgba(140,154,123,0) 70%);pointer-events:none}
+  .inner{position:relative;z-index:2}
+  .eyebrow{font-family:'Manrope',sans-serif;font-size:12px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:var(--sage-deep);display:flex;align-items:center;gap:14px}
+  .eyebrow::before{content:'';width:38px;height:1.5px;background:var(--sage-deep)}
+  .head{display:flex;align-items:flex-end;justify-content:space-between;gap:60px}
+  h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:94px;line-height:.94;letter-spacing:-.018em;color:var(--olive);margin-top:18px}
+  h2 em{font-style:italic;font-weight:500;background:linear-gradient(100deg,#B08968 0%,#9A6F4E 45%,#7E5A3D 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .head-right{width:345px;padding-bottom:10px}
+  .head-right p{font-size:14.5px;line-height:1.75;color:var(--muted)}
+  .head-right .count{display:flex;align-items:baseline;gap:10px;margin-top:18px;font-family:'Manrope',sans-serif;font-size:10.5px;font-weight:800;letter-spacing:.2em;color:#4A5642;text-transform:uppercase}
+  .head-right .count b{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:29px;letter-spacing:0;color:var(--clay-deep);line-height:1}
+  .bar{display:flex;align-items:center;justify-content:space-between;margin-top:40px}
+  .chips{display:flex;gap:10px}
+  .chips span{height:40px;padding:0 21px;border-radius:999px;display:inline-flex;align-items:center;font-family:'Manrope',sans-serif;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#58624F;border:1px solid rgba(54,65,47,.2);background:rgba(255,255,255,.38)}
+  .chips span.on{color:var(--cream);background:linear-gradient(120deg,#4C5D43,#3B4A34);border-color:transparent;box-shadow:0 14px 28px -14px rgba(63,78,55,.6)}
+  .chips span.on i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#D9BC9E;margin-right:9px}
+  .all{font-family:'Manrope',sans-serif;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--olive);display:flex;align-items:center;gap:10px;text-decoration:none}
+  .all i{width:32px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--clay-deep),rgba(138,98,67,0))}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:34px}
+  .card{position:relative;height:420px;border-radius:28px;overflow:hidden;display:flex;flex-direction:column;background:var(--card);border:1px solid rgba(54,65,47,.1);box-shadow:0 30px 60px -44px rgba(54,65,47,.5)}
+  .card.featured{border-color:rgba(92,112,80,.6);box-shadow:0 0 0 3px rgba(140,154,123,.16), 0 36px 70px -44px rgba(63,78,55,.55)}
+  .cover{position:relative;height:200px;flex:none;overflow:hidden;border-bottom:1px solid rgba(54,65,47,.07)}
+  .c1{background:linear-gradient(170deg,#E5EBDB 0%,#D5DFCB 100%)}
+  .c2{background:linear-gradient(170deg,#F2EADC 0%,#E7DDCA 100%)}
+  .c3{background:linear-gradient(170deg,#F3E8DC 0%,#EBDBC9 100%)}
+  .c4{background:linear-gradient(170deg,#E9EDE2 0%,#DBE2D0 100%)}
+  .num{position:absolute;left:26px;bottom:-32px;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:184px;line-height:1;letter-spacing:-.03em;color:rgba(54,65,47,.045);-webkit-text-stroke:1px rgba(54,65,47,.26)}
+  .card.featured .num{-webkit-text-stroke:1px rgba(63,78,55,.5);color:rgba(63,78,55,.05)}
+  .cat{position:absolute;left:30px;top:24px;display:flex;align-items:center;gap:9px;font-family:'Manrope',sans-serif;font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#4E5D45}
+  .cat i{width:7px;height:7px;border-radius:50%;background:var(--sage-deep);display:block}
+  .card.featured .cat{color:var(--sage-dark)}
+  .card.featured .cat i{background:var(--clay)}
+  .flag{position:absolute;right:24px;top:20px;height:27px;padding:0 13px;border-radius:999px;display:inline-flex;align-items:center;gap:7px;font-family:'Manrope',sans-serif;font-size:9px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--cream);background:#3F4E37}
+  .flag i{width:5px;height:5px;border-radius:50%;background:#D9BC9E;display:block}
+  .art{position:absolute;right:24px;top:50%;transform:translateY(-50%);width:318px;height:172px}
+  .body{padding:20px 28px 24px;display:flex;flex-direction:column;flex:1}
+  .trow{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  h3{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:35px;line-height:1.05;letter-spacing:-.005em;color:var(--olive)}
+  .go{width:40px;height:40px;flex:none;border-radius:50%;border:1px solid rgba(54,65,47,.22);display:grid;place-items:center;color:var(--olive);background:rgba(255,255,255,.55)}
+  .card.featured .go{background:#3F4E37;border-color:#3F4E37;color:var(--cream);box-shadow:0 12px 24px -12px rgba(63,78,55,.7)}
+  .card p{font-size:14.5px;line-height:1.62;color:var(--muted);margin-top:9px;max-width:630px}
+  .foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .tags{display:flex;gap:7px;flex-wrap:wrap}
+  .tag{font-family:'Manrope',sans-serif;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#44513B;padding:6px 12px;border:1px solid rgba(54,65,47,.16);border-radius:999px;background:rgba(54,65,47,.035);white-space:nowrap}
+  .more{font-family:'Manrope',sans-serif;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--clay-deep);white-space:nowrap}
+  .footline{position:relative;z-index:2;margin-top:34px;display:flex;align-items:center;justify-content:space-between;font-family:'Manrope',sans-serif;color:#58624F;font-size:11px;letter-spacing:.15em;text-transform:uppercase;font-weight:800}
+  .footline .rule{flex:1;height:1px;background:linear-gradient(90deg,rgba(54,65,47,.22),rgba(54,65,47,0));margin:0 24px}
+</style></head>
+<body>
+<div class="stage">
+  <img class="shadows" src="leaf-shadows.svg" alt="">
+  <div class="blob"></div>
+  <div class="grain" style="opacity:.06"></div>
+  <div class="inner">
+    <div class="head">
+      <div>
+        <div class="eyebrow">Selected Work — 03</div>
+        <h2>Projects, crafted<br>with <em>intent.</em></h2>
+      </div>
+      <div class="head-right">
+        <p>A selection of pipelines, dashboards and intelligent systems — each built to answer a real business question.</p>
+        <div class="count"><b>06</b> featured · 20+ repositories</div>
+      </div>
+    </div>
+
+    <div class="bar">
+      <div class="chips"><span class="on"><i></i>All</span><span>Data Engineering</span><span>Analytics &amp; BI</span><span>Quant &amp; ML</span><span>Builds</span></div>
+      <a class="all">All repositories on GitHub <i></i></a>
+    </div>
+
+    <div class="grid">
+      <!-- 01 Sentinel -->
+      <div class="card featured">
+        <div class="cover c1">
+          <div class="num">01</div>
+          <div class="cat"><i></i>Data Engineering · ML</div>
+          <div class="flag"><i></i>Flagship</div>
+          <svg class="art" viewBox="0 0 340 180" fill="none">
+            <path d="M206 178 V100 A62 62 0 0 1 330 100 V178 Z" fill="rgba(54,65,47,.09)"/>
+            <path d="M220 178 V104 A48 48 0 0 1 316 104 V178" stroke="#8C9A7B" stroke-width="1.3" opacity=".85"/>
+            <g stroke="#4A5642" stroke-width="1.2" stroke-linecap="round" opacity=".6">
+              <path d="M8 46 C 58 38, 96 54, 146 46"/><path d="M18 64 C 56 58, 88 68, 122 64" opacity=".7"/>
+              <path d="M8 120 C 56 128, 96 112, 140 120"/><path d="M24 138 C 62 144, 90 134, 122 138" opacity=".7"/>
+              <path d="M214 54 C 252 50, 288 60, 334 52"/><path d="M216 122 C 254 116, 292 128, 336 118" opacity=".85"/>
+              <path d="M228 140 C 262 142, 290 136, 324 138" opacity=".7"/>
+            </g>
+            <g fill="#B08968"><circle cx="8" cy="46" r="2.7"/><circle cx="18" cy="64" r="1.9"/><circle cx="8" cy="120" r="2.7"/><circle cx="334" cy="52" r="2.7"/><circle cx="336" cy="118" r="2.7"/><circle cx="216" cy="122" r="2.3"/><circle cx="146" cy="46" r="2.3"/><circle cx="140" cy="120" r="2.3"/></g>
+            <path d="M170 36 L218 53 V96 C218 127 197 147 170 157 C143 147 122 127 122 96 V53 Z" fill="#FAF6EE" stroke="#36412F" stroke-width="1.9"/>
+            <path d="M170 47 L207 60.5 V96 C207 119 191 135 170 144 C149 135 133 119 133 96 V60.5 Z" fill="rgba(140,154,123,.24)" stroke="#5C7050" stroke-width="1.1"/>
+            <path d="M143 100 H155 L164 81 L175 118 L184 93 L190 100 H199" stroke="#8A6243" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="170" cy="157" r="3.6" fill="#B08968"/>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="trow"><h3>Sentinel — Fraud &amp; AML Intelligence</h3><div class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></div></div>
+          <p>Real-time banking intelligence platform with Kafka event streaming, Random Forest fraud scoring, an AML rule engine and a Bronze–Silver–Gold data lake.</p>
+          <div class="foot">
+            <div class="tags"><span class="tag">FastAPI</span><span class="tag">Kafka</span><span class="tag">PostgreSQL</span><span class="tag">scikit-learn</span><span class="tag">Next.js</span></div>
+            <span class="more">Case study →</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 02 Uber -->
+      <div class="card">
+        <div class="cover c2">
+          <div class="num">02</div>
+          <div class="cat"><i></i>Cloud Data Engineering</div>
+          <svg class="art" viewBox="0 0 340 180" fill="none">
+            <path d="M190 178 V98 A66 66 0 0 1 322 98 V178 Z" fill="rgba(176,137,104,.2)"/>
+            <path d="M204 178 V102 A52 52 0 0 1 308 102 V178" stroke="#B08968" stroke-width="1.3" opacity=".8"/>
+            <g stroke="#4A5642" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="2 6" opacity=".6">
+              <path d="M118 8 V48"/><path d="M142 2 V44"/><path d="M166 10 V46"/><path d="M196 6 V46"/><path d="M222 12 V48"/>
+            </g>
+            <g fill="#B08968"><circle cx="118" cy="54" r="2.6"/><circle cx="166" cy="52" r="2.6"/><circle cx="222" cy="54" r="2.6"/></g>
+            <path d="M64 126 v12 a96 30 0 0 0 192 0 v-12" fill="rgba(54,65,47,.07)" stroke="#6F7A66" stroke-width="1.2"/>
+            <ellipse cx="160" cy="126" rx="96" ry="30" fill="rgba(54,65,47,.05)" stroke="#6F7A66" stroke-width="1.3"/>
+            <path d="M64 96 v12 a96 30 0 0 0 192 0 v-12" fill="rgba(54,65,47,.09)" stroke="#44513B" stroke-width="1.3"/>
+            <ellipse cx="160" cy="96" rx="96" ry="30" fill="rgba(54,65,47,.08)" stroke="#44513B" stroke-width="1.4"/>
+            <path d="M64 66 v12 a96 30 0 0 0 192 0 v-12" fill="rgba(140,154,123,.4)" stroke="#4E6044" stroke-width="1.4"/>
+            <ellipse cx="160" cy="66" rx="96" ry="30" fill="rgba(140,154,123,.38)" stroke="#4E6044" stroke-width="1.7"/>
+            <ellipse cx="160" cy="66" rx="64" ry="18" stroke="#5C7050" stroke-width="1" opacity=".8"/>
+            <ellipse cx="160" cy="66" rx="30" ry="8" fill="rgba(92,112,80,.26)" stroke="#5C7050" stroke-width=".9"/>
+            <g stroke="#8A6243" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M292 122 V40"/><path d="M283 50 L292 39 L301 50"/></g>
+            <g fill="#4A5642" opacity=".55"><circle cx="292" cy="92" r="2.1"/><circle cx="292" cy="74" r="2.1"/></g>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="trow"><h3>Uber Data Engineering Platform</h3><div class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></div></div>
+          <p>Cloud-native ride analytics pipeline on Azure — batch and streaming ingestion organised into a Medallion Architecture with Delta Lake.</p>
+          <div class="foot">
+            <div class="tags"><span class="tag">Azure Data Factory</span><span class="tag">Databricks</span><span class="tag">PySpark</span><span class="tag">Delta Lake</span></div>
+            <span class="more">Case study →</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 03 Fintech -->
+      <div class="card">
+        <div class="cover c3">
+          <div class="num">03</div>
+          <div class="cat"><i></i>Analytics &amp; Business Intelligence</div>
+          <svg class="art" viewBox="0 0 340 180" fill="none">
+            <defs>
+              <linearGradient id="s3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A6243"/><stop offset="1" stop-color="#C9A17D"/></linearGradient>
+              <linearGradient id="sb3" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#5C7050" stop-opacity=".3"/><stop offset="1" stop-color="#4E6044"/></linearGradient>
+            </defs>
+            <path d="M204 178 V100 A62 62 0 0 1 328 100 V178 Z" fill="rgba(140,154,123,.3)"/>
+            <rect x="14" y="24" width="160" height="132" rx="14" fill="rgba(251,248,242,.78)" stroke="rgba(54,65,47,.16)"/>
+            <rect x="184" y="24" width="146" height="132" rx="14" fill="rgba(251,248,242,.78)" stroke="rgba(54,65,47,.16)"/>
+            <path d="M48 112 A58 58 0 0 1 164 112" stroke="rgba(54,65,47,.14)" stroke-width="6" stroke-linecap="round"/>
+            <path d="M48 112 A58 58 0 0 1 85.5 59.8" stroke="url(#s3)" stroke-width="6" stroke-linecap="round"/>
+            <g stroke="#36412F" stroke-width="1" opacity=".45"><path d="M48 104 v-7"/><path d="M71 70 l-5 -5"/><path d="M106 54 v-8"/><path d="M141 70 l5 -5"/><path d="M164 104 v-7"/></g>
+            <path d="M106 114 L133 82" stroke="#36412F" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="106" cy="114" r="6.5" fill="#FBF8F2" stroke="#8A6243" stroke-width="2.4"/>
+            <circle cx="106" cy="114" r="2.2" fill="#8A6243"/>
+            <rect x="76" y="132" width="60" height="5" rx="2.5" fill="rgba(54,65,47,.2)"/>
+            <rect x="88" y="142" width="36" height="4" rx="2" fill="rgba(54,65,47,.12)"/>
+            <g stroke="rgba(54,65,47,.1)" stroke-width="1"><path d="M204 62 H312"/><path d="M204 86 H312"/><path d="M204 110 H312"/></g>
+            <rect x="210" y="100" width="16" height="40" rx="4" fill="url(#sb3)" opacity=".5"/>
+            <rect x="238" y="76" width="16" height="64" rx="4" fill="url(#sb3)" opacity=".72"/>
+            <rect x="266" y="90" width="16" height="50" rx="4" fill="url(#sb3)" opacity=".6"/>
+            <rect x="294" y="56" width="16" height="84" rx="4" fill="url(#sb3)"/>
+            <path d="M218 84 L246 62 L274 74 L302 42" stroke="#36412F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="302" cy="42" r="3.9" fill="#B08968" stroke="#FBF8F2" stroke-width="1.5"/>
+            <path d="M204 142 H320" stroke="#8A6243" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="trow"><h3>Digital Payments Fraud Analytics</h3><div class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></div></div>
+          <p>End-to-end FinTech analytics system turning synthetic payment transactions into fraud, failure and merchant-performance dashboards.</p>
+          <div class="foot">
+            <div class="tags"><span class="tag">Python</span><span class="tag">PostgreSQL</span><span class="tag">SQL</span><span class="tag">Power BI</span><span class="tag">DAX</span></div>
+            <span class="more">Case study →</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 04 Banking CDC -->
+      <div class="card">
+        <div class="cover c4">
+          <div class="num">04</div>
+          <div class="cat"><i></i>Streaming · CDC</div>
+          <svg class="art" viewBox="0 0 340 180" fill="none">
+            <path d="M196 178 V100 A62 62 0 0 1 320 100 V178 Z" fill="rgba(54,65,47,.08)"/>
+            <path d="M210 178 V104 A48 48 0 0 1 306 104 V178" stroke="#8C9A7B" stroke-width="1.3" opacity=".85"/>
+            <g stroke="#4A5642" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="1 7" opacity=".55">
+              <path d="M68 96 H98"/><path d="M148 96 H170"/><path d="M234 96 H250"/>
+            </g>
+            <g stroke="#8A6243" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M90 96 h8 m-4 -4 l4 4 l-4 4"/><path d="M162 96 h8 m-4 -4 l4 4 l-4 4"/><path d="M244 96 h8 m-4 -4 l4 4 l-4 4"/>
+            </g>
+            <g stroke="#44513B" stroke-width="1.6">
+              <ellipse cx="44" cy="76" rx="24" ry="9" fill="#FBF8F2"/>
+              <path d="M20 76 V118 A24 9 0 0 0 68 118 V76" fill="rgba(54,65,47,.06)"/>
+              <path d="M20 97 A24 9 0 0 0 68 97" opacity=".5" stroke-width="1.1"/>
+            </g>
+            <g stroke="#8A6243" stroke-width="1.6" stroke-linejoin="round">
+              <path d="M122 68 L147 82 V110 L122 124 L97 110 V82 Z" fill="rgba(176,137,104,.16)"/>
+              <path d="M122 82 L134 89 V103 L122 110 L110 103 V89 Z" fill="rgba(176,137,104,.3)" stroke-width="1.1"/>
+            </g>
+            <circle cx="122" cy="96" r="3.2" fill="#8A6243"/>
+            <g stroke="#44513B" stroke-width="1.5">
+              <path d="M198 82 L210 96 M198 110 L210 96"/>
+              <circle cx="195" cy="78" r="11" fill="#FBF8F2"/>
+              <circle cx="195" cy="114" r="11" fill="#FBF8F2"/>
+              <circle cx="216" cy="96" r="11" fill="#5C7050" stroke="#3F4E37"/>
+            </g>
+            <g fill="#B08968"><circle cx="195" cy="78" r="2.6"/><circle cx="195" cy="114" r="2.6"/></g>
+            <circle cx="216" cy="96" r="2.6" fill="#F8F4EC"/>
+            <g stroke="#44513B" stroke-width="1.6" stroke-linejoin="round">
+              <path d="M258 77 V105 L286 120 V92 Z" fill="rgba(54,65,47,.07)"/>
+              <path d="M314 77 V105 L286 120 V92 Z" fill="rgba(54,65,47,.03)"/>
+              <path d="M286 62 L314 77 L286 92 L258 77 Z" fill="rgba(140,154,123,.45)" stroke="#4E6044"/>
+              <path d="M272 69.5 L300 84.5 M286 92 V106" opacity=".45" stroke-width="1" stroke="#36412F"/>
+            </g>
+            <g stroke="rgba(54,65,47,.25)" stroke-width="1"><path d="M20 158 H320"/><path d="M44 154 v8"/><path d="M122 154 v8"/><path d="M205 154 v8"/><path d="M286 154 v8"/></g>
+            <g fill="#B08968"><circle cx="44" cy="158" r="2.7"/><circle cx="122" cy="158" r="2.7"/><circle cx="205" cy="158" r="2.7"/><circle cx="286" cy="158" r="2.7"/></g>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="trow"><h3>End-to-End Banking Data Pipeline</h3><div class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></div></div>
+          <p>Change Data Capture pipeline streaming PostgreSQL changes through Debezium and Kafka into MinIO object storage — fully containerized.</p>
+          <div class="foot">
+            <div class="tags"><span class="tag">Debezium</span><span class="tag">Kafka</span><span class="tag">MinIO</span><span class="tag">Docker Compose</span></div>
+            <span class="more">Case study →</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footline"><span>More in the vault — Stock Market Pipeline · Supply Chain Intelligence · Credit Risk · JPMorgan Quant</span><span class="rule"></span><span style="color:#5C7050">05 — 12 →</span></div>
+  </div>
+</div>
+</body></html>
